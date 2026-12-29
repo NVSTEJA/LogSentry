@@ -1,13 +1,12 @@
-
-## LogSentry – Authentication Log Parser
+# LogSentry – Authentication Log Parser & Brute-Force Detector
 
 ## About the Project
 
-LogSentry is a beginner-friendly Python project that reads and analyzes authentication log files.
+LogSentry is a Python-based authentication log analysis tool that reads and analyzes login activity from authentication log files.
 
-It extracts important information such as timestamps, usernames, IP addresses, and login statuses.
+It extracts timestamps, usernames, IP addresses, and login statuses using Regular Expressions.
 
-It also generates a summary of successful logins, failed logins, and malformed log entries.
+The project analyzes login patterns, counts failed attempts, and detects suspicious brute-force activity based on a configurable time window.
 
 ## Features
 
@@ -15,8 +14,12 @@ It also generates a summary of successful logins, failed logins, and malformed l
 - Extracts information using Regular Expressions (Regex).
 - Stores parsed records using Python dictionaries and lists.
 - Counts successful and failed login attempts.
+- Tracks failed login attempts by IP address and username.
+- Displays the top 5 IP addresses with failed login attempts.
+- Detects repeated failed logins within a configurable time window.
+- Identifies suspicious brute-force activity.
 - Detects and skips malformed log entries.
-- Displays a summary report.
+- Includes automated tests using pytest.
 
 ## Technologies Used
 
@@ -24,14 +27,26 @@ It also generates a summary of successful logins, failed logins, and malformed l
 - Regular Expressions (Regex)
 - File Handling
 - Lists and Dictionaries
+- Collections Counter
+- Datetime Module
+- Pytest
+
+## Brute-Force Detection Rule
+
+LogSentry flags an IP address when it records 5 or more failed login attempts within a 2-minute time window.
+
+The threshold and time window can be configured at the top of `logsentry.py`.
 
 ## Project Structure
 
+```text
 LogSentry/
 │
 ├── sample_auth.log
 ├── logsentry.py
+├── test_logsentry.py
 └── README.md
+```
 
 ## How to Run
 
@@ -40,17 +55,25 @@ LogSentry/
 3. Open the terminal.
 4. Run the following command:
 
-   python logsentry.py
+```bash
+python logsentry.py
+```
 
-## Sample Output
+## Run Automated Tests
 
-===== LOGSENTRY REPORT =====
+Execute the following command to run the pytest test cases:
 
-Total lines: 51
-Valid logs: 50
-Successful logins: 31
-Failed logins: 19
-Malformed lines: 1
+```bash
+python -m pytest -v
+```
+
+## Test Results
+
+All 3 automated tests passed successfully.
+
+- Five failed attempts within two minutes – PASSED
+- Five failed attempts spread over one hour – PASSED
+- Only four failed attempts – PASSED
 
 ## Ethical and Legal Notice
 
@@ -64,7 +87,11 @@ Unauthorized access, scanning, or attacks against systems are illegal.
 
 - Python file handling
 - Regular Expressions
-- Data extraction
+- Data extraction and parsing
 - Lists and dictionaries
-- Basic log analysis
+- Counting with Counter
+- Date and time processing
+- Sliding-window detection
+- Basic brute-force detection
+- Automated testing using pytest
 - Error handling
